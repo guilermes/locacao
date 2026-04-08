@@ -1,0 +1,30 @@
+<h1>Pedidos</h1>
+<form method="POST" action="/orders">
+    <select name="clientId">
+        <% clients.forEach(c=> { %>
+            <option value="<%= c.id %>">
+                <%= c.name %>
+            </option>
+            <% }) %>
+    </select>
+    <select name="vehicleId">
+        <% vehicles.forEach(v=> { %>
+            <% if (v.available !==false) { %>
+                <option value="<%= v.id %>">
+                    <%= v.brand %>
+                        <%= v.model %>
+                </option>
+                <% } %>
+                    <% }) %>
+    </select>
+    <button>Criar Pedido</button>
+</form>
+<ul>
+    <% orders.forEach(o=> { %>
+        <li>
+            <strong>Pedido #<%= o.id %></strong> -
+            Cliente: <%= o.client ? o.client.name : 'Não encontrado' %> |
+                Veículo: <%= o.vehicle ? (o.vehicle.brand + " " + o.vehicle.model) : 'Não encontrado' %>
+        </li>
+        <% }) %>
+</ul>

@@ -1,0 +1,90 @@
+<h1>Veículos</h1>
+
+<form method="POST" action="/vehicles">
+    <input name="brand" placeholder="Marca">
+    <input name="model" placeholder="Modelo">
+    <input name="year" placeholder="Ano">
+    <button>Cadastrar</button>
+</form>
+
+<ul>
+    <% vehicles.forEach(v => { %>
+        <li>
+            <%= v.brand %> - <%= v.model %> - <%= v.year %>
+            
+            <form method="POST" action="/vehicles/delete/<%= v.id %>" style="display:inline;">
+                <button type="submit">Deletar</button>
+            </form>
+
+            <button onclick="openEditModal('<%= v.id %>', '<%= v.brand %>', '<%= v.model %>', '<%= v.year %>')">
+                Editar
+            </button>
+        </li>
+    <% }) %>
+</ul>
+
+<div id="editModal" class="modal-container">
+    <div class="modal-content">
+        <h2>Editar Veículo</h2>
+        <form id="editForm" method="POST" action="">
+            <input type="text" name="brand" id="modalBrand" placeholder="Marca">
+            <input type="text" name="model" id="modalModel" placeholder="Modelo">
+            <input type="text" name="year" id="modalYear" placeholder="Ano">
+            <hr>
+            <button type="submit">Salvar Alterações</button>
+            <button type="button" onclick="closeModal()">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+<a href="/orders">Pedidos</a>
+
+<style>
+.modal-container {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Fundo escurecido */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    border-radius: 8px;
+}
+</style>
+
+<script>
+function openEditModal(id, brand, model, year) {
+    // 1. Define a rota de destino do formulário com o ID correto
+    const form = document.getElementById('editForm');
+    form.action = `/vehicles/update/${id}`;
+
+    // 2. Preenche os inputs do modal com os dados atuais
+    document.getElementById('modalBrand').value = brand;
+    document.getElementById('modalModel').value = model;
+    document.getElementById('modalYear').value = year;
+
+    // 3. Exibe o modal
+    document.getElementById('editModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('editModal').style.display = 'none';
+}
+
+// Fecha o modal se o usuário clicar fora da caixa branca
+window.onclick = function(event) {
+    const modal = document.getElementById('editModal');
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+</script>
